@@ -39,6 +39,7 @@ header p{color:var(--mut);font-size:1.15rem;margin-bottom:28px;max-width:34em}
 .ring{position:absolute;width:330px;height:90px;border:3px solid rgba(244,114,182,.6);border-radius:50%;transform:rotate(-18deg)}
 @keyframes float{50%{transform:translateY(-14px)}}
 section{padding:60px 0}
+.video{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;border:1px solid var(--line);background:#07080f;box-shadow:0 0 70px rgba(139,92,246,.35)}
 h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(8px);transition:.25s}
@@ -84,6 +85,10 @@ footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(
   <div class="space" aria-hidden="true"><div class="planet"></div><div class="ring"></div></div>
 </header>
 
+<section id="video">
+<h2>Míralo <span class="grad">en 33 segundos</span></h2>
+<video class="video" src="anuncio.mp4" poster="anuncio.jpg" controls playsinline preload="none" aria-label="Anuncio de Respawn"></video>
+</section>
 <section id="funciones">
   <h2>Todo lo que necesitas <span class="grad">para despegar</span></h2>
   <div class="grid">
