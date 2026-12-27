@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Respawn · Tu escuadrón, tu universo</title>
-<meta name="description" content="El chat gaming para tu grupo: servidores, llamadas, pantalla compartida y un bot que ya viene dentro. Gratis en Windows, Android y web.">
+<meta name="description" content="El chat gaming para tu grupo: servidores, llamadas, pantalla compartida y un bot que ya viene dentro. Consume muy poco y es gratis en Windows, Android y web.">
 <meta name="theme-color" content="#07080f">
 <meta property="og:title" content="Respawn · Tu escuadrón, tu universo">
-<meta property="og:description" content="Servidores, llamadas y pantalla compartida para tu grupo. Gratis.">
+<meta property="og:description" content="Servidores, llamadas y pantalla compartida para tu grupo. Consume muy poco y es gratis.">
 <meta property="og:image" content="https://lemor15lopos.github.io/Respawn-Web/anuncio.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
@@ -81,6 +81,12 @@ h2 .grad{padding-bottom:.1em}
 .play svg{width:36px;height:36px;fill:#7c5cff;margin-left:6px}
 @keyframes late{0%{box-shadow:0 0 0 0 #ffffff66}70%,100%{box-shadow:0 0 0 34px #fff0}}
 
+.poco{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:56px;border-radius:32px;border:1px solid #ffffff26;background:radial-gradient(70% 130% at 100% 50%,color-mix(in srgb,var(--b) 22%,transparent),transparent 70%),#0c0e18}
+.poco p{color:var(--mut);font-size:1.15rem;margin-top:18px}
+.mb b{display:block;font-size:clamp(4.2rem,11vw,8rem);line-height:1;font-weight:850;letter-spacing:-.05em;color:var(--b)}
+.mb>span{display:block;font-weight:650;font-size:1.1rem;margin:10px 0 20px}
+.mb i{display:block;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--b) 1.6%,#ffffff1a 1.6%)}
+.mb small{display:block;color:var(--mut);margin-top:10px}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .card{grid-column:span 2;position:relative;border-radius:24px;border:1px solid var(--line);background:linear-gradient(#ffffff0f,#ffffff05);padding:30px;overflow:hidden;transition:transform .4s var(--sal),border-color .4s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--a) 30%,transparent),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
@@ -144,7 +150,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 .js .ve{opacity:0;transform:translateY(34px);transition:opacity .8s var(--sal),transform .8s var(--sal);transition-delay:calc(var(--i,0)*80ms)}
 .js .ve.si{opacity:1;transform:none}
-@media(max-width:900px){nav .en{display:none}.bento{grid-template-columns:1fr}.card,.g4,.g3{grid-column:auto}.bot{grid-template-columns:1fr;gap:36px}.pasos{grid-template-columns:1fr}.datos{grid-template-columns:1fr 1fr}.datos div:nth-child(2){border-right:0}.datos div:nth-child(-n+2){border-bottom:1px solid var(--line)}.flota{display:none}section{padding-top:90px}header{padding-top:46px}.foto{height:250px}#tema img,#hero img{width:170%;max-width:none;margin-left:-38%}.play i{width:70px;height:70px}}
+@media(max-width:900px){nav .en{display:none}.bento{grid-template-columns:1fr}.card,.g4,.g3{grid-column:auto}.bot,.poco{grid-template-columns:1fr;gap:36px}.poco{padding:36px 26px}.pasos{grid-template-columns:1fr}.datos{grid-template-columns:1fr 1fr}.datos div:nth-child(2){border-right:0}.datos div:nth-child(-n+2){border-bottom:1px solid var(--line)}.flota{display:none}section{padding-top:90px}header{padding-top:46px}.foto{height:250px}#tema img,#hero img{width:170%;max-width:none;margin-left:-38%}.play i{width:70px;height:70px}}
 @media(max-width:520px){.acts .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .ve{opacity:1;transform:none}#hero{transform:none}}
 </style>
@@ -164,7 +170,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <header class="wrap">
   <div class="lema">Como Discord, pero mejor · <b>Todo gratis</b></div>
   <h1>Tu escuadrón,<br><span class="grad">tu universo.</span></h1>
-  <p class="sub">El chat gaming para hablar con tus amigos y hacerlo todo a tu manera. Sin pagos, sin funciones bloqueadas.</p>
+  <p class="sub">El chat gaming para hablar con tus amigos y hacerlo todo a tu manera. Consume muy poco, no se paga y no bloquea nada.</p>
   <div class="acts" id="descargar">
     <a class="btn" data-so="win" href="https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn-Instalar.exe"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Descargar para Windows</a>
     <a class="btn sec" data-so="and" href="https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn.apk"><svg viewBox="0 0 24 24"><path d="M12 15.6 6.4 10l1.4-1.4 3.2 3.2V3h2v8.8l3.2-3.2L17.600 10zM5 19h14v2H5z"/></svg>Descargar para Android</a>
@@ -179,9 +185,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
   <div class="datos ve">
     <div><b>0 €</b><span>Sin suscripciones</span></div>
+    <div><b><span data-n="130" style="all:unset">130</span> MB</b><span>De memoria como mucho, en llamada</span></div>
     <div><b><span data-n="60" style="all:unset">60</span> fps</b><span>Al compartir pantalla, hasta 2K</span></div>
     <div><b>+<span data-n="30" style="all:unset">30</span></b><span>Comandos del bot incluido</span></div>
-    <div><b><span data-n="3" style="all:unset">3</span></b><span>Windows, Android y web</span></div>
+    
   </div>
 </header>
 
@@ -189,6 +196,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="cab ve"><h2>Míralo <span class="grad">en 33 segundos</span></h2></div>
   <div class="video ve"><video src="anuncio.mp4" poster="portada.jpg" playsinline preload="none" controls aria-label="Anuncio de Respawn"></video><button class="play" aria-label="Reproducir el vídeo" hidden><i><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z"/></svg></i></button></div>
 </div></section>
+
+<section id="ligera"><div class="wrap"><div class="poco ve"><div><h2>Consume <span class="grad">muy poco.</span></h2><p>Tu PC, para el juego. Respawn está hecha en Rust y se queda en segundo plano sin molestar.</p></div><div class="mb"><b><span data-n="130" style="all:unset">130</span> MB</b><span>de memoria como mucho, en llamada y compartiendo pantalla</span><i></i><small>Sobre un PC de 8 GB. Medido en nuestras pruebas con la app de Windows.</small></div></div></div></section>
 
 <section id="funciones"><div class="wrap">
   <div class="cab ve"><h2>Todo lo que necesitas <span class="grad">para despegar</span></h2><p>Deja de saltar de una app a otra. Tu grupo entero, en un solo sitio.</p></div>
@@ -199,13 +208,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <article class="card ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 7.500 8 9 4.500-1.500 8-4 8-9V6z"/></svg></div><h3>Rangos</h3><p>Decide quién manda y qué puede hacer cada persona.</p></article>
     <article class="card ve" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Audios y archivos</h3><p>Manda notas de voz, clips y fotos a tus amigos.</p></article>
     <article class="card g3 ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg></div><h3>Un perfil que es tuyo</h3><p>Foto, portada, marco y color. Que se note que eres tú.</p></article>
-    <article class="card g3 ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Ligera de verdad</h3><p>Hecha en Rust. En nuestras pruebas gastó como mucho 130 MB de memoria, en llamada y compartiendo pantalla.</p></article>
+    <article class="card g3 ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Siempre al día</h3><p>Avisa cuando hay versión nueva y se actualiza con un botón.</p></article>
   </div>
 </div></section>
 
 <section id="bot"><div class="wrap bot">
   <div class="ve"><h2>Escribe <span class="grad">/</span> y el bot <span class="grad">lo hace.</span></h2><p>RespawnIA ya viene dentro de cada servidor. Monta encuestas y sorteos, lleva los niveles, modera y responde si le preguntas.</p><div class="ords"><span>/encuesta</span><span>/sorteo</span><span>/nivel</span><span>/cumple</span><span>/recordar</span><span>/resumen</span><span>/traducir</span></div></div>
-  <div class="chat ve" style="--i:1"><div class="uso">Lucía ha usado /encuesta</div><div class="men"><img src="icono.svg" alt=""><div><strong>RespawnIA</strong><em>BOT</em><p class="preg">📊 ¿A qué jugamos hoy?</p>
+  <div class="chat ve" style="--i:1"><div class="uso">Lucía ha usado /encuesta</div><div class="men"><img src="bot.svg" alt=""><div><strong>RespawnIA</strong><em>BOT</em><p class="preg">📊 ¿A qué jugamos hoy?</p>
     <div id="votos"><button class="op" data-v="1">Supervivencia</button><button class="op" data-v="0">Carreras</button><button class="op" data-v="2">Terror</button></div><p class="tot" id="tot" role="status"></p></div></div></div>
 </div></section>
 
@@ -224,6 +233,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="cab ve"><h2>Dudas <span class="grad">rápidas</span></h2></div>
   <div class="faq ve">
     <details><summary>¿Es gratis de verdad?</summary><p>Sí. Todo está incluido: no hay suscripciones ni funciones bloqueadas.</p></details>
+    <details><summary>¿Me va a quitar rendimiento al jugar?</summary><p>Está hecha para notarse lo mínimo: en nuestras pruebas en Windows no pasó de 130 MB de memoria, en llamada y compartiendo pantalla.</p></details>
     <details><summary>¿Tengo que instalar algo?</summary><p>No. Puedes usarlo en el navegador. La app de Windows y la de Android añaden avisos aunque cierres la ventana.</p></details>
     <details><summary>Windows me avisa al abrir el instalador, ¿es normal?</summary><p>Sí. La app todavía no lleva una firma de pago y Windows avisa con cualquier programa así. Si lo has descargado desde esta página, pulsa «Más información» y «Ejecutar de todas formas».</p></details>
     <details><summary>¿Cómo se instala en Android?</summary><p>Abre el archivo descargado y permite instalar aplicaciones desde tu navegador cuando te lo pida.</p></details>
@@ -231,7 +241,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </div></section>
 
-<div class="wrap"><div class="final ve"><img src="icono.svg" alt=""><h2>¿Listo para hacer <span class="grad">respawn</span>?</h2><p>Reúne a tu gente y empieza a chatear.</p><div class="acts"><a class="btn" href="#descargar" id="fin">Descargar gratis</a><a class="btn sec" href="https://lemor15lopos.github.io/Respawn/">Entrar al universo</a></div></div></div>
+<div class="wrap"><div class="final ve"><img src="icono.svg" alt=""><h2>¿Listo para hacer <span class="grad">respawn</span>?</h2><p>Gratis, y casi ni notarás que está abierta.</p><div class="acts"><a class="btn" href="#descargar" id="fin">Descargar gratis</a><a class="btn sec" href="https://lemor15lopos.github.io/Respawn/">Entrar al universo</a></div></div></div>
 
 <footer><div class="wrap"><a class="logo" href="#"><img src="icono.svg" alt="">Respawn</a><a href="https://github.com/lemor15lopos/Respawn/releases/latest">Novedades</a><a href="https://github.com/lemor15lopos/Respawn/blob/main/BOTS.md">Haz tu bot</a><a href="https://github.com/lemor15lopos/Respawn">Código</a><span>Todos los derechos reservados</span></div></footer>
 
