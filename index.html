@@ -24,6 +24,13 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0
 header{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:60px 0 90px}
 .lema{display:inline-block;margin-bottom:18px;padding:10px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-weight:700;text-align:center}
 .lema span{color:var(--b)}
+button.btn{cursor:pointer;font:inherit;font-weight:700;border:1px solid var(--line)}
+.bajar{position:relative}
+.menu{position:absolute;top:calc(100% + 10px);left:0;z-index:5;width:240px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:#120d2e;border:1px solid var(--line)}
+.menu[hidden]{display:none}
+.menu .btn{text-align:center;cursor:pointer}
+.menu small{color:var(--mut);text-align:center}
+@media(max-width:760px){.menu{left:50%;transform:translateX(-50%)}}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin-bottom:20px}
 header p{color:var(--mut);font-size:1.15rem;margin-bottom:28px;max-width:34em}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
@@ -72,7 +79,7 @@ footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(
     <div class="lema">Como Discord, pero mejor<br><span>Todo gratis</span></div>
     <h1>Tu escuadrón,<br><span class="grad">tu universo.</span></h1>
     <p>El chat gaming para hablar con tus amigos y hacerlo todo a tu manera. Sin pagos, sin funciones bloqueadas.</p>
-    <div class="acts"><a class="btn abrir" href="#">🚀 Abrir Respawn</a><a class="btn ghost" href="#funciones">Ver funciones</a></div>
+    <div class="acts"><a class="btn abrir" href="#">🚀 Abrir Respawn</a><div class="bajar"><button class="btn ghost" id="bDesc" aria-expanded="false" aria-controls="menu">⬇️ Descargar</button><div class="menu" id="menu" hidden><a class="btn" id="apk">📱 Descargar APK</a><a class="btn" id="exe">💻 Descargar EXE</a><small id="aviso" role="status"></small></div></div><a class="btn ghost" href="#funciones">Ver funciones</a></div>
   </div>
   <div class="space" aria-hidden="true"><div class="planet"></div><div class="ring"></div></div>
 </header>
@@ -120,6 +127,20 @@ footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(
 // Pon aquí la dirección de tu app
 const URL_APP = "https://lemor15lopos.github.io/Respawn/";
 document.querySelectorAll(".abrir").forEach(a => a.href = URL_APP);
+
+// Pon aquí los enlaces de descarga cuando tengas los archivos
+const URL_APK = "https://github.com/lemor15lopos/Respawn/releases/download/v4.0.0/Respawn.apk";
+const URL_EXE = "https://github.com/lemor15lopos/Respawn/releases/download/v4.0.0/Respawn-Instalar.exe";
+const menu = document.getElementById("menu"), bDesc = document.getElementById("bDesc");
+const ver = v => { menu.hidden = !v; bDesc.setAttribute("aria-expanded", v); };
+bDesc.onclick = () => ver(menu.hidden);
+addEventListener("click", e => { if(!e.target.closest(".bajar")) ver(false); });
+addEventListener("keydown", e => { if(e.key === "Escape") ver(false); });
+[["apk", URL_APK], ["exe", URL_EXE]].forEach(([id, url]) => {
+  const a = document.getElementById(id);
+  if(url) a.href = url;
+  else { a.tabIndex = 0; a.onclick = () => document.getElementById("aviso").textContent = "Disponible muy pronto ✨"; a.onkeydown = e => { if(e.key === "Enter") a.click(); }; }
+});
 
 document.querySelectorAll(".themes button").forEach(b => b.onclick = () => {
   b.dataset.t.split(",").forEach((c, i) => document.documentElement.style.setProperty(["--a","--b","--c"][i], c));
