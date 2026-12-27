@@ -3,181 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Respawn: tu universo para chatear</title>
+<title>Respawn · Tu escuadrón, tu universo</title>
+<meta name="description" content="El chat gaming para tu grupo: servidores, llamadas, pantalla compartida y un bot que ya viene dentro. Gratis en Windows, Android y web.">
+<meta name="theme-color" content="#07080f">
+<meta property="og:title" content="Respawn · Tu escuadrón, tu universo">
+<meta property="og:description" content="Servidores, llamadas y pantalla compartida para tu grupo. Gratis.">
+<meta property="og:image" content="https://lemor15lopos.github.io/Respawn-Web/anuncio.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#05030f;--txt:#eef0ff;--mut:#a9a8d0;--a:#8b5cf6;--b:#22d3ee;--c:#f472b6;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12)}
+@font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#07080f;--txt:#f2f3ff;--mut:#9a9fc0;--a:#7c5cff;--b:#00e5c3;--card:#ffffff0a;--line:#ffffff1a;--sal:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden}
-canvas{position:fixed;inset:0;z-index:-1}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:
-radial-gradient(60% 50% at 15% 15%,rgba(109,40,217,.45),transparent 70%),
-radial-gradient(50% 45% at 90% 35%,rgba(219,39,119,.28),transparent 70%),
-radial-gradient(60% 50% at 50% 100%,rgba(14,116,144,.4),transparent 70%),var(--bg)}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.logo{font-weight:900;letter-spacing:4px;font-size:1.3rem}
-.grad{background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-block;padding:13px 26px;border-radius:40px;text-decoration:none;color:#fff;font-weight:700;background:linear-gradient(90deg,#6d28d9,#db2777);box-shadow:0 0 28px rgba(139,92,246,.55);transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
-.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none}
-header{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:60px 0 90px}
-.lema{display:inline-block;margin-bottom:18px;padding:10px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-weight:700;text-align:center}
-.lema span{color:var(--b)}
-button.btn{cursor:pointer;font:inherit;font-weight:700;border:1px solid var(--line)}
-.bajar{position:relative}
-.menu{position:absolute;top:calc(100% + 10px);left:0;z-index:5;width:240px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:#120d2e;border:1px solid var(--line)}
-.menu[hidden]{display:none}
-.menu .btn{text-align:center;cursor:pointer}
-.menu small{color:var(--mut);text-align:center}
-@media(max-width:760px){.menu{left:50%;transform:translateX(-50%)}}
-h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin-bottom:20px}
-header p{color:var(--mut);font-size:1.15rem;margin-bottom:28px;max-width:34em}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.space{position:relative;height:340px;display:grid;place-items:center}
-.planet{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#a5f3fc,#7c3aed 45%,#1e0b45 80%);box-shadow:0 0 80px rgba(139,92,246,.6);animation:float 6s ease-in-out infinite}
-.ring{position:absolute;width:330px;height:90px;border:3px solid rgba(244,114,182,.6);border-radius:50%;transform:rotate(-18deg)}
-@keyframes float{50%{transform:translateY(-14px)}}
-section{padding:60px 0}
-.video{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;border:1px solid var(--line);background:#07080f;box-shadow:0 0 70px rgba(139,92,246,.35)}
-h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(8px);transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--a)}
-.card b{display:block;font-size:1.15rem;margin:10px 0 6px}
-.card i{font-style:normal;font-size:2rem}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+#stars{position:fixed;inset:0;z-index:-1}
+.luz{position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none;transition:background .8s}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+.grad{background:linear-gradient(95deg,color-mix(in srgb,var(--a) 65%,#fff),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:14px;border:1px solid transparent;text-decoration:none;color:#fff;font:700 1rem Onest,system-ui,sans-serif;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(95deg,#7c5cff,#5b6cff);box-shadow:0 10px 40px #7c5cff66,inset 0 1px #ffffff40;transition:transform .25s var(--sal),box-shadow .25s,border-color .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-110%)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 54px #7c5cff99,inset 0 1px #ffffff40}
+.btn:hover::after{transform:translateX(110%);transition:transform .7s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.sec{background:#ffffff0f;border-color:var(--line);box-shadow:none}
+.sec:hover{border-color:#ffffff4d;box-shadow:none}
+.peq{padding:10px 18px;font-size:.93rem;border-radius:11px}
+
+nav{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;transition:.3s}
+nav.baja{background:#07080fcc;backdrop-filter:blur(18px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo img{width:34px;height:34px}
+nav .en{color:var(--mut);text-decoration:none;font-weight:550;font-size:.95rem;transition:color .2s}
+nav .en:hover{color:#fff}
+
+header{text-align:center;padding:78px 0 0;position:relative}
+.lema{display:inline-flex;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.92rem;font-weight:600;color:var(--mut);margin-bottom:26px}
+.lema b{color:var(--b)}
+h1{font-size:clamp(2.9rem,8.4vw,6.4rem);line-height:.98;letter-spacing:-.05em;font-weight:850;margin-bottom:24px}
+h1 .grad{padding-bottom:.12em;display:inline-block}
+header .sub{color:var(--mut);font-size:clamp(1.06rem,2vw,1.28rem);max-width:33em;margin:0 auto 34px;text-wrap:balance}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nota{margin-top:16px;color:var(--mut);font-size:.9rem}
+.escena{perspective:1600px;margin-top:64px;position:relative}
+.vent{border-radius:18px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 50px 140px #000c,0 0 120px color-mix(in srgb,var(--a) 34%,transparent);background:#0d0f17}
+.vent img{width:100%;height:auto}
+#hero{transform-origin:50% 0;transform:rotateX(calc(var(--g,1)*22deg)) scale(calc(1 - var(--g,1)*.06));will-change:transform}
+.flota{position:absolute;z-index:2;padding:12px 18px;border-radius:16px;background:#151929e6;border:1px solid var(--line);box-shadow:0 20px 50px #000a;font-weight:650;font-size:.95rem;animation:flota 5s ease-in-out infinite;text-align:left}
+.flota small{display:block;color:var(--mut);font-weight:500;font-size:.8rem}
+.f1{left:-34px;top:24%}.f2{right:-30px;top:14%;animation-delay:-1.7s}.f3{right:-18px;bottom:16%;animation-delay:-3.2s}
+@keyframes flota{50%{transform:translateY(-14px)}}
+
+.datos{display:grid;grid-template-columns:repeat(4,1fr);margin:90px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.datos div{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+.datos div:last-child{border:0}
+.datos b{display:block;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.datos span{color:var(--mut);font-size:.93rem}
+
+section{padding:120px 0 0;position:relative}
+.cab{text-align:center;max-width:720px;margin:0 auto 48px}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.06;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+h2 .grad{padding-bottom:.1em}
+.cab p{color:var(--mut);font-size:1.1rem;margin-top:16px;text-wrap:balance}
+
+.video{position:relative;border-radius:24px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 0 110px color-mix(in srgb,var(--a) 32%,transparent);background:#07080f}
+.video video{width:100%;aspect-ratio:16/9}
+.play{position:absolute;inset:0;width:100%;border:0;background:#07080f40;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.play[hidden]{display:none}
+.play i{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .3s var(--sal);animation:late 2.4s infinite}
+.play:hover{background:#07080f1a}.play:hover i{transform:scale(1.12)}
+.play svg{width:36px;height:36px;fill:#7c5cff;margin-left:6px}
+@keyframes late{0%{box-shadow:0 0 0 0 #ffffff66}70%,100%{box-shadow:0 0 0 34px #fff0}}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;position:relative;border-radius:24px;border:1px solid var(--line);background:linear-gradient(#ffffff0f,#ffffff05);padding:30px;overflow:hidden;transition:transform .4s var(--sal),border-color .4s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--a) 30%,transparent),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:#ffffff40}.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card h3{font-size:1.45rem;letter-spacing:-.025em;line-height:1.2;margin-bottom:8px}
 .card p{color:var(--mut)}
-.themes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.themes button{cursor:pointer;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:30px;padding:9px 18px;font:inherit}
-.themes button[aria-pressed=true]{background:var(--a);border-color:transparent}
-.app{display:grid;grid-template-columns:70px 180px 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(10,8,30,.75);min-height:320px}
-.servers,.channels{padding:14px;border-right:1px solid var(--line)}
-.dot{width:42px;height:42px;border-radius:14px;margin-bottom:12px;background:linear-gradient(135deg,var(--a),var(--b))}
-.dot:nth-child(2){background:linear-gradient(135deg,var(--c),var(--a))}
-.dot:nth-child(3){background:linear-gradient(135deg,var(--b),#1d4ed8)}
-.channels small{color:var(--mut);display:block;margin:6px 0}
-.channels div{padding:5px 8px;border-radius:8px}
-.channels .on{background:rgba(255,255,255,.1)}
-.msgs{padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:flex-end}
-.msg{background:var(--card);border-radius:14px;padding:10px 14px;align-self:flex-start;max-width:90%}
-.msg span{display:block;font-size:.8rem;font-weight:700;color:var(--b)}
-.msg.me{align-self:flex-end;background:var(--a)}
-.msg.me span{color:#fff}
-.final{text-align:center;padding:90px 0}
-.final p{color:var(--mut);margin:0 0 28px}
-footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(--line)}
-@media(max-width:760px){header{grid-template-columns:1fr;text-align:center}.acts{justify-content:center}.app{grid-template-columns:64px 1fr}.channels{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+.card p small{display:block;margin-top:8px;opacity:.8}
+.g4{grid-column:span 4}.g3{grid-column:span 3}
+.foto{margin:26px -30px -30px 0;border-radius:16px 0 0;overflow:hidden;border:1px solid #ffffff26;border-width:1px 0 0 1px;height:320px}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--sal)}
+.card:hover .foto img{transform:scale(1.04)}
+.ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px;background:color-mix(in srgb,var(--a) 22%,transparent);border:1px solid color-mix(in srgb,var(--a) 50%,transparent)}
+.ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.bot{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.bot h2{text-align:left}.bot>div>p{color:var(--mut);font-size:1.1rem;margin:18px 0 26px}
+.ords{display:flex;flex-wrap:wrap;gap:9px}
+.ords span{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.93rem}
+.chat{padding:24px;border-radius:24px;background:#11141f;border:1px solid var(--line);box-shadow:0 40px 100px #0009}
+.uso{color:var(--mut);font-size:.84rem;margin:0 0 6px 58px}
+.men{display:flex;gap:14px}
+.men>img{width:44px;height:44px;border-radius:50%}
+.men>div{flex:1;min-width:0}
+.men strong{color:var(--b)}.men em{font:700 .68rem Onest,sans-serif;background:#7c5cff;padding:3px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.preg{font-weight:700;margin:4px 0 14px}
+.op{display:block;width:100%;text-align:left;font:650 1rem Onest,sans-serif;color:#fff;background:#1b2033;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:9px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .15s}
+.op:hover{border-color:var(--b)}.op:active{transform:scale(.985)}
+.op i{position:absolute;inset:0;width:calc(var(--p)*1%);background:color-mix(in srgb,var(--a) 45%,transparent);transition:width .7s var(--sal)}
+.op[aria-pressed=true]{border-color:var(--b)}.op[aria-pressed=true] i{background:color-mix(in srgb,var(--b) 38%,transparent)}
+.op span{position:relative;display:flex;justify-content:space-between}
+.tot{color:var(--mut);font-size:.88rem;min-height:1.5em}
+
+.themes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.themes button{display:flex;align-items:center;gap:9px;cursor:pointer;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:9px 17px 9px 10px;font:600 .95rem Onest,sans-serif;transition:.2s}
+.themes button:hover{border-color:#ffffff59}
+.themes button i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--u),var(--v))}
+.themes button[aria-pressed=true]{background:#fff;color:#0b0d16}
+#tema{position:relative}#tema img{transition:opacity .35s}
+
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p}
+.paso{padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--card);counter-increment:p}
+.paso::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-weight:800;font-size:1.2rem;background:linear-gradient(135deg,var(--a),var(--b));margin-bottom:20px}
+.paso h3{font-size:1.28rem;letter-spacing:-.02em;margin-bottom:6px}.paso p{color:var(--mut)}
+
+.faq{max-width:780px;margin:auto}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:650;font-size:1.12rem;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--b);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 40px 24px 0}
+
+.final{margin-top:130px;text-align:center;padding:90px 24px;border-radius:32px;border:1px solid #ffffff26;background:radial-gradient(70% 120% at 50% 0,color-mix(in srgb,var(--a) 48%,transparent),transparent 70%),radial-gradient(60% 90% at 50% 110%,color-mix(in srgb,var(--b) 26%,transparent),transparent 70%),#0c0e18}
+.final img{width:84px;margin:0 auto 24px}
+.final p{color:var(--mut);font-size:1.15rem;margin:16px 0 32px}
+footer{color:var(--mut);padding:50px 0;margin-top:80px;border-top:1px solid var(--line);font-size:.93rem}
+footer .wrap{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+.js .ve{opacity:0;transform:translateY(34px);transition:opacity .8s var(--sal),transform .8s var(--sal);transition-delay:calc(var(--i,0)*80ms)}
+.js .ve.si{opacity:1;transform:none}
+@media(max-width:900px){nav .en{display:none}.bento{grid-template-columns:1fr}.card,.g4,.g3{grid-column:auto}.bot{grid-template-columns:1fr;gap:36px}.pasos{grid-template-columns:1fr}.datos{grid-template-columns:1fr 1fr}.datos div:nth-child(2){border-right:0}.datos div:nth-child(-n+2){border-bottom:1px solid var(--line)}.flota{display:none}section{padding-top:90px}header{padding-top:46px}.foto{height:250px}#tema img,#hero img{width:170%;max-width:none;margin-left:-38%}.play i{width:70px;height:70px}}
+@media(max-width:520px){.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .ve{opacity:1;transform:none}#hero{transform:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="wrap">
-<nav><div class="logo grad">RESPAWN</div><a class="btn ghost abrir" href="#">Entrar</a></nav>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="luz" style="width:760px;height:760px;left:-220px;top:-260px;background:var(--a);opacity:.34"></div>
+<div class="luz" style="width:620px;height:620px;right:-240px;top:180px;background:var(--b);opacity:.15"></div>
 
-<header>
-  <div>
-    <div class="lema">Como Discord, pero mejor<br><span>Todo gratis</span></div>
-    <h1>Tu escuadrón,<br><span class="grad">tu universo.</span></h1>
-    <p>El chat gaming para hablar con tus amigos y hacerlo todo a tu manera. Sin pagos, sin funciones bloqueadas.</p>
-    <div class="acts"><a class="btn abrir" href="#">🚀 Abrir Respawn</a><div class="bajar"><button class="btn ghost" id="bDesc" aria-expanded="false" aria-controls="menu">⬇️ Descargar</button><div class="menu" id="menu" hidden><a class="btn" id="apk">📱 Descargar APK</a><a class="btn" id="exe">💻 Descargar EXE</a><small id="aviso" role="status"></small></div></div><a class="btn ghost" href="#funciones">Ver funciones</a></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="icono.svg" alt="">Respawn</a>
+  <a class="en" href="#video">Vídeo</a><a class="en" href="#funciones">Funciones</a><a class="en" href="#temas">Temas</a><a class="en" href="#dudas">Dudas</a>
+  <a class="btn sec peq" href="https://lemor15lopos.github.io/Respawn/">Entrar</a>
+</div></nav>
+
+<header class="wrap">
+  <div class="lema">Como Discord, pero mejor · <b>Todo gratis</b></div>
+  <h1>Tu escuadrón,<br><span class="grad">tu universo.</span></h1>
+  <p class="sub">El chat gaming para hablar con tus amigos y hacerlo todo a tu manera. Sin pagos, sin funciones bloqueadas.</p>
+  <div class="acts" id="descargar">
+    <a class="btn" data-so="win" href="https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn-Instalar.exe"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Descargar para Windows</a>
+    <a class="btn sec" data-so="and" href="https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn.apk"><svg viewBox="0 0 24 24"><path d="M12 15.6 6.4 10l1.4-1.4 3.2 3.2V3h2v8.8l3.2-3.2L17.600 10zM5 19h14v2H5z"/></svg>Descargar para Android</a>
+    <a class="btn sec" href="https://lemor15lopos.github.io/Respawn/">Abrir en el navegador</a>
   </div>
-  <div class="space" aria-hidden="true"><div class="planet"></div><div class="ring"></div></div>
+  <p class="nota">Siempre la última versión. Se actualiza sola.</p>
+  <div class="escena">
+    <div class="flota f1">🎮 ¿Quién se apunta?<small>Dani · general</small></div>
+    <div class="flota f2">🔥 3 &nbsp; 💜 2<small>A tu gente le mola</small></div>
+    <div class="flota f3">🔊 4 en «Partida»<small>En llamada ahora</small></div>
+    <div class="vent" id="hero"><img src="img/chat.webp" width="1600" height="1031" alt="Un servidor de Respawn con sus canales, un chat con fotos y reacciones, y la lista de miembros" fetchpriority="high"></div>
+  </div>
+  <div class="datos ve">
+    <div><b>0 €</b><span>Sin suscripciones</span></div>
+    <div><b><span data-n="60" style="all:unset">60</span> fps</b><span>Al compartir pantalla, hasta 2K</span></div>
+    <div><b>+<span data-n="30" style="all:unset">30</span></b><span>Comandos del bot incluido</span></div>
+    <div><b><span data-n="3" style="all:unset">3</span></b><span>Windows, Android y web</span></div>
+  </div>
 </header>
 
-<section id="video">
-<h2>Míralo <span class="grad">en 33 segundos</span></h2>
-<video class="video" src="anuncio.mp4" poster="anuncio.jpg" controls playsinline preload="none" aria-label="Anuncio de Respawn"></video>
-</section>
-<section id="funciones">
-  <h2>Todo lo que necesitas <span class="grad">para despegar</span></h2>
-  <div class="grid">
-    <div class="card"><i>🪐</i><b>Servidores</b><p>Crea tu propio mundo con canales y categorías.</p></div>
-    <div class="card"><i>🛡️</i><b>Roles</b><p>Decide quién manda y qué puede hacer cada uno.</p></div>
-    <div class="card"><i>🎙️</i><b>Audios y archivos</b><p>Manda notas de voz, clips y archivos a tus amigos.</p></div>
-    <div class="card"><i>👾</i><b>Perfil a tu estilo</b><p>Personaliza tu perfil para que se note que eres tú.</p></div>
-    <div class="card"><i>🎨</i><b>Temas de la comunidad</b><p>Usa temas creados por la gente o haz el tuyo.</p></div>
-    <div class="card"><i>💫</i><b>Gratis de verdad</b><p>Todo incluido. Nada de suscripciones.</p></div>
-  </div>
-</section>
+<section id="video"><div class="wrap">
+  <div class="cab ve"><h2>Míralo <span class="grad">en 33 segundos</span></h2></div>
+  <div class="video ve"><video src="anuncio.mp4" poster="portada.jpg" playsinline preload="none" controls aria-label="Anuncio de Respawn"></video><button class="play" aria-label="Reproducir el vídeo" hidden><i><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z"/></svg></i></button></div>
+</div></section>
 
-<section>
-  <h2>Cámbialo <span class="grad">como quieras</span></h2>
-  <div class="themes">
-    <button data-t="#8b5cf6,#22d3ee,#f472b6" aria-pressed="true">Nebulosa</button>
-    <button data-t="#2563eb,#38bdf8,#a5b4fc" aria-pressed="false">Galaxia azul</button>
-    <button data-t="#c2410c,#fbbf24,#fb7185" aria-pressed="false">Supernova</button>
-    <button data-t="#047857,#5eead4,#a3e635" aria-pressed="false">Aurora</button>
+<section id="funciones"><div class="wrap">
+  <div class="cab ve"><h2>Todo lo que necesitas <span class="grad">para despegar</span></h2><p>Deja de saltar de una app a otra. Tu grupo entero, en un solo sitio.</p></div>
+  <div class="bento">
+    <article class="card g4 ve"><h3>Llamadas en las que se ve la partida</h3><p>Entra en un canal de voz, enciende la cámara o comparte tu pantalla hasta en 2K y 60 fps.<small>Cámara y pantalla: desde Windows y la web.</small></p><div class="foto"><img loading="lazy" src="img/partida.webp" alt="Llamada de cuatro personas con una partida compartida" style="object-position:60% 22%"></div></article>
+    <article class="card ve" style="--i:1"><h3>También en el móvil</h3><p>La misma cuenta y los mismos chats, con avisos aunque la cierres.</p><div class="foto" style="margin:26px 14px -30px;border-radius:26px 26px 0 0;border-width:7px 7px 0;border-color:#20243a"><img loading="lazy" src="img/movil.webp" alt="Respawn en un móvil Android" style="object-position:0 0"></div></article>
+    <article class="card ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div><h3>Servidores</h3><p>Crea tu propio mundo con canales y categorías, e invita con un enlace.</p></article>
+    <article class="card ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 7.500 8 9 4.500-1.500 8-4 8-9V6z"/></svg></div><h3>Rangos</h3><p>Decide quién manda y qué puede hacer cada persona.</p></article>
+    <article class="card ve" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Audios y archivos</h3><p>Manda notas de voz, clips y fotos a tus amigos.</p></article>
+    <article class="card g3 ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg></div><h3>Un perfil que es tuyo</h3><p>Foto, portada, marco y color. Que se note que eres tú.</p></article>
+    <article class="card g3 ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Ligera de verdad</h3><p>Hecha en Rust. En nuestras pruebas gastó como mucho 130 MB de memoria, en llamada y compartiendo pantalla.</p></article>
   </div>
-  <div class="app">
-    <div class="servers"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="channels"><small>TEXTO</small><div class="on"># general</div><div># clips</div><div># memes</div><small>VOZ</small><div>🔊 Sala 1</div></div>
-    <div class="msgs">
-      <div class="msg"><span>Nova</span>¿Partida esta noche? 🎮</div>
-      <div class="msg"><span>Orion</span>Yo me apunto, voy creando el canal.</div>
-      <div class="msg me"><span>Tú</span>Listo. ¡Todos a la nave! 🚀</div>
-    </div>
-  </div>
-</section>
+</div></section>
 
-<div class="final">
-  <h2>¿Listo para hacer <span class="grad">respawn</span>?</h2>
-  <p>Reúne a tu gente y empieza a chatear.</p>
-  <a class="btn abrir" href="#">Entrar al universo</a>
-</div>
-</div>
-<footer>Respawn · Todos los derechos reservados</footer>
+<section id="bot"><div class="wrap bot">
+  <div class="ve"><h2>Escribe <span class="grad">/</span> y el bot <span class="grad">lo hace.</span></h2><p>RespawnIA ya viene dentro de cada servidor. Monta encuestas y sorteos, lleva los niveles, modera y responde si le preguntas.</p><div class="ords"><span>/encuesta</span><span>/sorteo</span><span>/nivel</span><span>/cumple</span><span>/recordar</span><span>/resumen</span><span>/traducir</span></div></div>
+  <div class="chat ve" style="--i:1"><div class="uso">Lucía ha usado /encuesta</div><div class="men"><img src="icono.svg" alt=""><div><strong>RespawnIA</strong><em>BOT</em><p class="preg">📊 ¿A qué jugamos hoy?</p>
+    <div id="votos"><button class="op" data-v="1">Supervivencia</button><button class="op" data-v="0">Carreras</button><button class="op" data-v="2">Terror</button></div><p class="tot" id="tot" role="status"></p></div></div></div>
+</div></section>
+
+<section id="temas"><div class="wrap">
+  <div class="cab ve"><h2>Cámbialo <span class="grad">como quieras</span></h2><p>Nueve temas, tus colores o tu propia foto de fondo. Prueba:</p></div>
+  <div class="themes ve" id="botones"></div>
+  <div class="vent ve" id="tema"><img src="img/neon.webp" width="1600" height="1031" loading="lazy" alt="Respawn con el tema Neón"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cab ve"><h2>Dentro <span class="grad">en un minuto</span></h2></div>
+  <div class="pasos"><div class="paso ve"><h3>Crea tu cuenta</h3><p>Descarga Respawn o ábrelo en el navegador.</p></div><div class="paso ve" style="--i:1"><h3>Monta tu servidor</h3><p>Ponle nombre, icono y los canales que quieras.</p></div><div class="paso ve" style="--i:2"><h3>Pasa el enlace</h3><p>Quien lo abra entra directamente contigo.</p></div></div>
+</div></section>
+
+<section id="dudas"><div class="wrap">
+  <div class="cab ve"><h2>Dudas <span class="grad">rápidas</span></h2></div>
+  <div class="faq ve">
+    <details><summary>¿Es gratis de verdad?</summary><p>Sí. Todo está incluido: no hay suscripciones ni funciones bloqueadas.</p></details>
+    <details><summary>¿Tengo que instalar algo?</summary><p>No. Puedes usarlo en el navegador. La app de Windows y la de Android añaden avisos aunque cierres la ventana.</p></details>
+    <details><summary>Windows me avisa al abrir el instalador, ¿es normal?</summary><p>Sí. La app todavía no lleva una firma de pago y Windows avisa con cualquier programa así. Si lo has descargado desde esta página, pulsa «Más información» y «Ejecutar de todas formas».</p></details>
+    <details><summary>¿Cómo se instala en Android?</summary><p>Abre el archivo descargado y permite instalar aplicaciones desde tu navegador cuando te lo pida.</p></details>
+    <details><summary>¿Tengo que descargarla otra vez en cada versión?</summary><p>No. Desde la 4.2, la app avisa al abrirse y se actualiza al pulsar un botón.</p></details>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="final ve"><img src="icono.svg" alt=""><h2>¿Listo para hacer <span class="grad">respawn</span>?</h2><p>Reúne a tu gente y empieza a chatear.</p><div class="acts"><a class="btn" href="#descargar" id="fin">Descargar gratis</a><a class="btn sec" href="https://lemor15lopos.github.io/Respawn/">Entrar al universo</a></div></div></div>
+
+<footer><div class="wrap"><a class="logo" href="#"><img src="icono.svg" alt="">Respawn</a><a href="https://github.com/lemor15lopos/Respawn/releases/latest">Novedades</a><a href="https://github.com/lemor15lopos/Respawn/blob/main/BOTS.md">Haz tu bot</a><a href="https://github.com/lemor15lopos/Respawn">Código</a><span>Todos los derechos reservados</span></div></footer>
 
 <script>
-// Pon aquí la dirección de tu app
-const URL_APP = "https://lemor15lopos.github.io/Respawn/";
-document.querySelectorAll(".abrir").forEach(a => a.href = URL_APP);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// "latest" descarga siempre la última versión publicada: no hace falta cambiarlo
-const URL_APK = "https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn.apk";
-const URL_EXE = "https://github.com/lemor15lopos/Respawn/releases/latest/download/Respawn-Instalar.exe";
-const menu = document.getElementById("menu"), bDesc = document.getElementById("bDesc");
-const ver = v => { menu.hidden = !v; bDesc.setAttribute("aria-expanded", v); };
-bDesc.onclick = () => ver(menu.hidden);
-addEventListener("click", e => { if(!e.target.closest(".bajar")) ver(false); });
-addEventListener("keydown", e => { if(e.key === "Escape") ver(false); });
-[["apk", URL_APK], ["exe", URL_EXE]].forEach(([id, url]) => {
-  const a = document.getElementById(id);
-  if(url) a.href = url;
-  else { a.tabIndex = 0; a.onclick = () => document.getElementById("aviso").textContent = "Disponible muy pronto ✨"; a.onkeydown = e => { if(e.key === "Enter") a.click(); }; }
+// El botón principal es el de tu sistema
+const win = $("[data-so=win]"), and = $("[data-so=and]");
+if (/android/i.test(navigator.userAgent)) { and.classList.remove("sec"); win.classList.add("sec"); win.before(and); $("#fin").href = and.href; }
+else if (/windows/i.test(navigator.userAgent)) $("#fin").href = win.href;
+
+const mirar = new IntersectionObserver(l => l.forEach(e => {
+  if (!e.isIntersecting) return;
+  mirar.unobserve(e.target); e.target.classList.add("si");
+  if (!quieto) e.target.querySelectorAll("[data-n]").forEach(n => { const fin = +n.dataset.n, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1200); n.textContent = Math.round(fin * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); });
+}), { threshold: .12 });
+$$(".ve").forEach(e => mirar.observe(e));
+
+const alBajar = () => { $("#nav").classList.toggle("baja", scrollY > 20); const r = $("#hero").parentElement.getBoundingClientRect(); $("#hero").style.setProperty("--g", Math.max(0, Math.min(1, (r.top - innerHeight * .12) / (innerHeight * .7))).toFixed(3)); };
+addEventListener("scroll", alBajar, { passive: true }); alBajar();
+$$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
+
+const v = $("video"), play = $(".play"); v.controls = false; play.hidden = false;
+play.onclick = () => { play.hidden = true; v.controls = true; v.play(); };
+v.onended = () => { v.controls = false; v.load(); play.hidden = false; };
+
+let voto = null;
+const ops = $$(".op"); ops.forEach(b => { b.innerHTML = `<i></i><span><b>${b.textContent}</b><b></b></span>`; b.onclick = () => { voto = voto === b ? null : b; pintar(); }; });
+function pintar() {
+  const n = ops.map(b => +b.dataset.v + (b === voto)), t = n.reduce((a, b) => a + b);
+  ops.forEach((b, i) => { const p = Math.round(n[i] / t * 100); b.style.setProperty("--p", p); b.querySelector("span b:last-child").textContent = p + " %"; b.setAttribute("aria-pressed", b === voto); });
+  $("#tot").textContent = t + " votos · " + (voto ? "¡Votado! Así de fácil es en la app." : "Vota tú también");
+}
+pintar();
+
+const TEMAS = [["Neón", "neon", "#7c5cff", "#00e5c3"], ["Synthwave", "synthwave", "#ff2e97", "#00e1ff"], ["Liquid Glass", "liquid", "#5ea8ff", "#c77dff"], ["Océano", "oceano", "#0077ff", "#00d4ff"], ["Lava", "lava", "#ff3d2e", "#ffa600"], ["Matrix", "matrix", "#0f9d3a", "#39ff6a"], ["Claro", "claro", "#5b3df0", "#00b39a"]];
+const foto = $("#tema img"); let turno = 0;
+TEMAS.forEach(([n, f, a, b], i) => {
+  const x = document.createElement("button"); x.innerHTML = `<i style="--u:${a};--v:${b}"></i>${n}`; x.setAttribute("aria-pressed", !i); $("#botones").append(x);
+  x.onclick = async () => {
+    const yo = ++turno, im = new Image(); im.src = `img/${f}.webp`; $$("#botones button").forEach(y => y.setAttribute("aria-pressed", y === x));
+    document.documentElement.style.setProperty("--a", a); document.documentElement.style.setProperty("--b", b);
+    foto.style.opacity = .25; await Promise.all([im.decode().catch(() => {}), new Promise(r => setTimeout(r, quieto ? 0 : 180))]);
+    if (yo === turno) { foto.src = im.src; foto.alt = "Respawn con el tema " + n; foto.style.opacity = 1; }
+  };
 });
 
-document.querySelectorAll(".themes button").forEach(b => b.onclick = () => {
-  b.dataset.t.split(",").forEach((c, i) => document.documentElement.style.setProperty(["--a","--b","--c"][i], c));
-  document.querySelectorAll(".themes button").forEach(x => x.setAttribute("aria-pressed", x === b));
-});
-
-const cv = document.getElementById("stars"), x = cv.getContext("2d");
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let stars = [], fugaz = null;
-function size(){
-  cv.width = innerWidth; cv.height = innerHeight;
-  stars = Array.from({length: Math.min(260, innerWidth / 5)}, () => ({x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.5+.2, f: Math.random()*6}));
-}
-function draw(t){
-  x.clearRect(0,0,cv.width,cv.height);
-  for(const s of stars){
-    x.globalAlpha = .45 + .55*Math.abs(Math.sin(t/1200 + s.f));
-    x.fillStyle = "#fff"; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
-    if(!quieto){ s.y += s.r*.06; if(s.y > cv.height) s.y = 0; }
-  }
-  if(!quieto && !fugaz && Math.random() < .004) fugaz = {x: Math.random()*cv.width, y: Math.random()*cv.height*.4, v: 1};
-  if(fugaz){
-    x.globalAlpha = fugaz.v; x.strokeStyle = "#bae6fd"; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(fugaz.x, fugaz.y); x.lineTo(fugaz.x-90, fugaz.y-40); x.stroke();
-    fugaz.x += 11; fugaz.y += 5; fugaz.v -= .02;
-    if(fugaz.v <= 0) fugaz = null;
-  }
-  x.globalAlpha = 1;
-  if(!quieto) requestAnimationFrame(draw);
-}
-addEventListener("resize", () => { size(); if(quieto) draw(0); });
-size(); draw(0);
+const cv = $("#stars"), x = cv.getContext("2d"); let E = [];
+function medir() { const d = Math.min(2, devicePixelRatio); cv.width = innerWidth * d; cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; x.setTransform(d, 0, 0, d, 0, 0); E = Array.from({ length: Math.min(170, innerWidth / 8) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.2 + .2, f: Math.random() * 6 })); }
+function cielo(t) { x.clearRect(0, 0, innerWidth, innerHeight); x.fillStyle = "#fff"; for (const s of E) { x.globalAlpha = .15 + .5 * Math.abs(Math.sin(t / 1600 + s.f)); x.beginPath(); x.arc(s.x, ((s.y - scrollY * s.r * .12) % innerHeight + innerHeight) % innerHeight, s.r, 0, 7); x.fill(); } if (!quieto) requestAnimationFrame(cielo); }
+addEventListener("resize", () => { medir(); if (quieto) cielo(0); }); medir(); cielo(0);
 </script>
 </body>
 </html>
