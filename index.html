@@ -88,7 +88,7 @@ h2 .grad{padding-bottom:.1em}
 .poco p{color:var(--mut);font-size:1.15rem;margin-top:18px}
 .mb b{display:block;font-size:clamp(4.2rem,11vw,8rem);line-height:1;font-weight:850;letter-spacing:-.05em;color:var(--b)}
 .mb>span{display:block;font-weight:650;font-size:1.1rem;margin:10px 0 20px}
-.mb i{display:block;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--b) 1.6%,#ffffff1a 1.6%)}
+.mb i{display:block;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--b) 2.4%,#ffffff1a 2.4%)}
 .mb small{display:block;color:var(--mut);margin-top:10px}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .card{grid-column:span 2;position:relative;border-radius:24px;border:1px solid var(--line);background:linear-gradient(#ffffff0f,#ffffff05);padding:30px;overflow:hidden;transition:transform .4s var(--sal),border-color .4s}
@@ -189,7 +189,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
   <div class="datos ve">
     <div><b>0 €</b><span>Sin suscripciones</span></div>
-    <div><b><span data-n="130" style="all:unset">130</span> MB</b><span>De memoria como mucho, en llamada</span></div>
+    <div><b><span data-n="200" style="all:unset">200</span> MB</b><span>De memoria como mucho, en llamada</span></div>
     <div><b><span data-n="60" style="all:unset">60</span> fps</b><span>Al compartir pantalla, hasta 2K</span></div>
     <div><b>+<span data-n="30" style="all:unset">30</span></b><span>Comandos del bot incluido</span></div>
     
@@ -201,17 +201,19 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="video ve"><video src="anuncio.mp4" poster="portada.jpg" playsinline preload="none" controls aria-label="Anuncio de Respawn"></video><button class="play" aria-label="Reproducir el vídeo" hidden><i><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z"/></svg></i></button></div>
 </div></section>
 
-<section id="ligera"><div class="wrap"><div class="poco ve"><div><h2>Consume <span class="grad">muy poco.</span></h2><p>Tu PC, para el juego. Respawn está hecha en Rust y se queda en segundo plano sin molestar.</p></div><div class="mb"><b><span data-n="130" style="all:unset">130</span> MB</b><span>de memoria como mucho, en llamada y compartiendo pantalla</span><i></i><small>Sobre un PC de 8 GB. Medido en nuestras pruebas con la app de Windows.</small></div></div></div></section>
+<section id="ligera"><div class="wrap"><div class="poco ve"><div><h2>Consume <span class="grad">muy poco.</span></h2><p>Tu PC, para el juego. Respawn está hecha en Rust y se queda en segundo plano sin molestar.</p></div><div class="mb"><b><span data-n="200" style="all:unset">200</span> MB</b><span>de memoria como mucho, en llamada y con una pantalla a 1080p y 60 fps</span><i></i><small>Sobre un PC de 8 GB. Medido en nuestras pruebas con la app de Windows.</small></div></div></div></section>
 
 <section id="funciones"><div class="wrap">
   <div class="cab ve"><h2>Todo lo que necesitas <span class="grad">para despegar</span></h2><p>Deja de saltar de una app a otra. Tu grupo entero, en un solo sitio.</p></div>
   <div class="bento">
-    <article class="card g4 ve"><h3>Llamadas en las que se ve la partida</h3><p>Entra en un canal de voz, enciende la cámara o comparte tu pantalla hasta en 2K y 60 fps.<small>Cámara y pantalla: desde Windows y la web.</small></p><div class="foto"><img loading="lazy" src="img/partida.webp" alt="Llamada de cuatro personas con una partida compartida" style="object-position:60% 22%"></div></article>
+    <article class="card g4 ve"><h3>Llamadas en las que se ve la partida</h3><p>Entra en un canal de voz, enciende la cámara o comparte una pantalla o una ventana, con su sonido, hasta en 2K y 60 fps.<small>Cámara y pantalla: desde Windows y la web.</small></p><div class="foto"><img loading="lazy" src="img/partida.webp" alt="Llamada de cuatro personas con una partida compartida" style="object-position:60% 22%"></div></article>
     <article class="card ve" style="--i:1"><h3>También en el móvil</h3><p>La misma cuenta y los mismos chats, con avisos aunque la cierres.</p><div class="foto" style="margin:26px 14px -30px;border-radius:26px 26px 0 0;border-width:7px 7px 0;border-color:#20243a"><img loading="lazy" src="img/movil.webp" alt="Respawn en un móvil Android" style="object-position:0 0"></div></article>
     <article class="card ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div><h3>Servidores</h3><p>Crea tu propio mundo con canales y categorías, e invita con un enlace.</p></article>
     <article class="card ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 7.500 8 9 4.500-1.500 8-4 8-9V6z"/></svg></div><h3>Rangos</h3><p>Decide quién manda y qué puede hacer cada persona.</p></article>
     <article class="card ve" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Audios y archivos</h3><p>Manda notas de voz, clips y fotos a tus amigos.</p></article>
-    <article class="card g3 ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg></div><h3>Un perfil que es tuyo</h3><p>Foto, portada, marco y color. Que se note que eres tú.</p></article>
+    <article class="card g3 ve"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.5-3.4 3-5.3 6.2-5.3s5.7 1.9 6.2 5.3"/><path d="M15.6 4.9a3.4 3.4 0 0 1 0 6.3M17.6 14.6c2 .7 3.300 2.400 3.600 4.900"/></svg></div><h3>Grupos de amigos</h3><p>Hasta diez personas en un chat con llamadas, sin montar un servidor.</p></article>
+<article class="card g3 ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.600-3.100 7.900-7.500 9.500-4.400-1.600-7.500-4.900-7.500-9.500V6z"/><path d="M9 12l2.200 2.200L15.300 10"/></svg></div><h3>Tú decides</h3><p>Quién te añade, quién te mete en grupos, qué suena y dónde tienes la sesión abierta.</p></article>
+<article class="card g3 ve"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg></div><h3>Un perfil que es tuyo</h3><p>Foto, portada, marco y color. Que se note que eres tú.</p></article>
     <article class="card g3 ve" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Siempre al día</h3><p>Avisa cuando hay versión nueva y se actualiza con un botón.</p></article>
   </div>
 </div></section>
@@ -230,15 +232,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section><div class="wrap">
   <div class="cab ve"><h2>Dentro <span class="grad">en un minuto</span></h2></div>
-  <div class="pasos"><div class="paso ve"><h3>Crea tu cuenta</h3><p>Descarga Respawn o ábrelo en el navegador.</p></div><div class="paso ve" style="--i:1"><h3>Monta tu servidor</h3><p>Ponle nombre, icono y los canales que quieras.</p></div><div class="paso ve" style="--i:2"><h3>Pasa el enlace</h3><p>Quien lo abra entra directamente contigo.</p></div></div>
+  <div class="pasos"><div class="paso ve"><h3>Crea tu cuenta</h3><p>Descarga Respawn o ábrelo en el navegador.</p></div><div class="paso ve" style="--i:1"><h3>Junta a tu gente</h3><p>Añade amigos, crea un grupo o monta un servidor con tus canales.</p></div><div class="paso ve" style="--i:2"><h3>Pasa el enlace</h3><p>Quien lo abra entra en tu servidor. Y si algo se te resiste, la guía te lo enseña en seis pasos.</p></div></div>
 </div></section>
 
 <section id="dudas"><div class="wrap">
   <div class="cab ve"><h2>Dudas <span class="grad">rápidas</span></h2></div>
   <div class="faq ve">
     <details><summary>¿Es gratis de verdad?</summary><p>Sí. Todo está incluido: no hay suscripciones ni funciones bloqueadas.</p></details>
-    <details><summary>¿Me va a quitar rendimiento al jugar?</summary><p>Está hecha para notarse lo mínimo: en nuestras pruebas en Windows no pasó de 130 MB de memoria, en llamada y compartiendo pantalla.</p></details>
-    <details><summary>¿Tengo que instalar algo?</summary><p>No. Puedes usarlo en el navegador. La app de Windows y la de Android añaden avisos aunque cierres la ventana.</p></details>
+    <details><summary>¿Me va a quitar rendimiento al jugar?</summary><p>Está hecha para notarse lo mínimo: en nuestras pruebas en Windows no pasó de 200 MB de memoria, en llamada y viendo una pantalla a 1080p y 60 fps.</p></details>
+    <details><summary>¿Tengo que instalar algo?</summary><p>No. Puedes usarlo en el navegador, con lo mismo que la app. La app de Windows y la de Android añaden avisos aunque cierres la ventana.</p></details>
     <details><summary>Windows me avisa al abrir el instalador, ¿es normal?</summary><p>Sí. La app todavía no lleva una firma de pago y Windows avisa con cualquier programa así. Si lo has descargado desde esta página, pulsa «Más información» y «Ejecutar de todas formas».</p></details>
     <details><summary>¿Cómo se instala en Android?</summary><p>Abre el archivo descargado y permite instalar aplicaciones desde tu navegador cuando te lo pida.</p></details>
     <details><summary>¿Tengo que descargarla otra vez en cada versión?</summary><p>No. Desde la 4.2, la app avisa al abrirse y se actualiza al pulsar un botón.</p></details>
